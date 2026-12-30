@@ -1,0 +1,31 @@
+============================================================
+MINI SERUM - WAVETABLE SYNTHESIZER (VST3 CHO FL STUDIO)
+============================================================
+
+Cach nhanh nhat de xuat ra file MiniSerum.vst3 ma KHONG CAN cai
+Visual Studio hay JUCE nang may (dung GitHub Actions mien phi):
+
+--- CACH 1: BUILD ONLINE QUA GITHUB (KHUYEN DUNG, ~3 PHUT) ---
+1. Tao tai khoan GitHub mien phi (github.com) va tao 1 Repository moi (de Public).
+2. Giai nen file zip nay, upload TOAN BO thu muc va file ben trong
+   (nho giu nguyen cau truc thu muc .github/workflows/build.yml, Source/..., CMakeLists.txt)
+   len Repository vua tao.
+3. Bam vao tab "Actions" tren GitHub -> chon workflow "Build MiniSerum VST3" -> bam "Run workflow"
+   (hoac no se tu dong chay ngay sau khi ban push/upload code).
+4. Cho khoang 3-5 phut de server Windows cua GitHub tu tai JUCE va bien dich.
+5. Khi thay dau tich xanh, bam vao lan chay do -> keo xuong muc "Artifacts" -> tai file "MiniSerum-VST3-Windows".
+6. Giai nen file vua tai, ban se thay thu muc/file "MiniSerum.vst3".
+
+--- CACH 2: BUILD TRUC TIEP TREN MAY WINDOWS ---
+Yeu cau: Cai CMake + Visual Studio 2022 Community (chon "Desktop development with C++").
+Mo PowerShell/CMD tai thu muc du an va chay 2 lenh:
+  cmake -B build -G "Visual Studio 17 2022" -A x64
+  cmake --build build --config Release --target MiniSerum_VST3 -j
+File thanh pham nam tai:
+  build\MiniSerum_artefacts\Release\VST3\MiniSerum.vst3
+
+--- CACH IMPORT VAO FL STUDIO ---
+1. Copy "MiniSerum.vst3" dan vao thu muc VST3 chuan cua Windows:
+   C:\Program Files\Common Files\VST3\
+2. Mo FL Studio -> Options -> Manage plugins -> bam "Find installed plugins".
+3. Tim "MiniSerum" trong danh sach -> tich dau sao (Favorite) -> mo tren Channel Rack va choi nhac!
